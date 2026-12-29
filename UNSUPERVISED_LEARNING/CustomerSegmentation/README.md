@@ -1,6 +1,4 @@
 
-git clone https://github.com/KChavhan17/PROJECT
-
 
 # CustomerSegmentation
 
