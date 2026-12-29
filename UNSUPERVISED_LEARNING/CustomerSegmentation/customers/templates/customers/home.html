@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Segmentation</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 32px; }
+        .card { max-width: 760px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 8px; }
+        .nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+        .nav a { background: #1e3a8a; color: #fff; padding: 10px 16px; text-decoration: none; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Customer Segmentation</h1>
+        <p>K-Means and Hierarchical clustering on Annual Income and Spending Score.</p>
+        <div class="nav">
+            <a href="{% url 'customers:home' %}">Home</a>
+            <a href="{% url 'customers:data' %}">Data</a>
+            <a href="{% url 'customers:cluster' %}">Cluster</a>
+            <a href="{% url 'customers:result' %}?algorithm=kmeans&clusters=5">Result</a>
+            <a href="{% url 'customers:compare' %}?clusters=5">Compare</a>
+        </div>
+    </div>
+</body>
+</html>

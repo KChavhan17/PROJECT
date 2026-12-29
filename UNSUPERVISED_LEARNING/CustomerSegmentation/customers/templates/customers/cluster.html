@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Clustering</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 24px; }
+        .card { max-width: 640px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 8px; }
+        label { display: block; margin-top: 14px; font-weight: bold; }
+        select, button { width: 100%; padding: 10px; margin-top: 6px; border-radius: 6px; border: 1px solid #cbd5e1; }
+        button { background: #1e3a8a; color: #fff; border: none; margin-top: 20px; cursor: pointer; }
+        .nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+        .nav a { background: #1e3a8a; color: #fff; padding: 9px 15px; text-decoration: none; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="nav">
+            <a href="{% url 'customers:home' %}">Home</a>
+            <a href="{% url 'customers:data' %}">Data</a>
+            <a href="{% url 'customers:cluster' %}">Cluster</a>
+            <a href="{% url 'customers:result' %}?algorithm={{ algorithm }}&clusters={{ n_clusters }}">Result</a>
+            <a href="{% url 'customers:compare' %}?clusters={{ n_clusters }}">Compare</a>
+        </div>
+        <h1>Run Customer Clustering</h1>
+        <form method="get" action="{% url 'customers:result' %}">
+            <label for="algorithm">Algorithm</label>
+            <select id="algorithm" name="algorithm">
+                <option value="kmeans" {% if algorithm == "kmeans" %}selected{% endif %}>K-Means</option>
+                <option value="hierarchical" {% if algorithm == "hierarchical" %}selected{% endif %}>Hierarchical (Ward)</option>
+            </select>
+            <label for="clusters">Number of Clusters (2-8)</label>
+            <select id="clusters" name="clusters">
+                {% for k in cluster_choices %}
+                    <option value="{{ k }}" {% if n_clusters == k %}selected{% endif %}>{{ k }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Show Result</button>
+        </form>
+    </div>
+</body>
+</html>
