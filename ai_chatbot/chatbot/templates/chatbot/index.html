@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Chatbot</title>
+<link rel="stylesheet" href="{% static 'chatbot/style.css' %}">
+</head>
+<body>
+<div class="box">
+  <header>AI Chatbot <button id="clear">Clear</button></header>
+  <div id="log">
+    {% for m in chat %}
+      <div class="msg {{ m.role }}">{{ m.text }}</div>
+    {% endfor %}
+  </div>
+  <form id="form">
+    {% csrf_token %}
+    <input id="text" placeholder="Type a message" maxlength="2000" autocomplete="off">
+    <button id="send">Send</button>
+  </form>
+</div>
+<script src="{% static 'chatbot/chat.js' %}"></script>
+</body>
+</html>

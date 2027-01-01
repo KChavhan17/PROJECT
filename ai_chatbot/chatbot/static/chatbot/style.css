@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; }
+.box { max-width: 600px; margin: 20px auto; background: #fff; border-radius: 10px; overflow: hidden; }
+header { background: #1f4e79; color: #fff; padding: 14px; display: flex; justify-content: space-between; }
+#log { height: 65vh; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.msg { padding: 10px 14px; border-radius: 12px; max-width: 80%; white-space: pre-wrap; }
+.user { background: #d6e9ff; align-self: flex-end; }
+.model { background: #f0f0f0; align-self: flex-start; }
+form { display: flex; gap: 8px; padding: 10px; }
+input { flex: 1; padding: 10px; }
