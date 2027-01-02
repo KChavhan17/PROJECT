@@ -84,3 +84,5 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+DATA_UPLOAD_MAX_MEMORY_SIZE = 15 * 1024 * 1024

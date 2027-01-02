@@ -1,25 +1,110 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Chatbot</title>
+<title>Ninja AI Chatbot</title>
 <link rel="stylesheet" href="{% static 'chatbot/style.css' %}">
 </head>
-<body>
-<div class="box">
-  <header>AI Chatbot <button id="clear">Clear</button></header>
-  <div id="log">
-    {% for m in chat %}
-      <div class="msg {{ m.role }}">{{ m.text }}</div>
-    {% endfor %}
+<body data-state="idle" data-theme="day">
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<div class="scene">
+  <img id="castle" class="castle" src="{% static 'cyber_dojo.png' %}" alt="Cyber Dojo">
+
+  <svg id="ninja" class="ninja" viewBox="0 0 180 180" aria-hidden="true">
+    <defs>
+      <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2563eb"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+      <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#cbd5e1"/>
+        <stop offset="50%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#64748b"/>
+      </linearGradient>
+      <filter id="drop">
+        <feDropShadow dx="0" dy="6" stdDeviation="4" flood-opacity="0.35"/>
+      </filter>
+    </defs>
+
+    <g filter="url(#drop)">
+      <g transform="rotate(-38 92 92)">
+        <rect x="87" y="18" width="10" height="106" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+        <rect x="84" y="14" width="16" height="6" rx="2" fill="#eab308"/>
+      </g>
+
+      <path d="M58 106 Q90 124 122 106 L112 146 L68 146 Z" fill="url(#suit)" stroke="#0f172a" stroke-width="2.5"/>
+      <path d="M62 122 Q90 132 118 122 L116 130 Q90 140 64 130 Z" fill="#dc2626"/>
+      <line class="leg-l" x1="74" y1="146" x2="68" y2="168" stroke="#0f172a" stroke-width="11" stroke-linecap="round"/>
+      <line class="leg-r" x1="106" y1="146" x2="112" y2="168" stroke="#0f172a" stroke-width="11" stroke-linecap="round"/>
+
+      <circle cx="90" cy="68" r="34" fill="url(#suit)" stroke="#0f172a" stroke-width="2.5"/>
+      <rect x="58" y="54" width="64" height="18" rx="9" fill="#fde68a"/>
+      <rect x="54" y="42" width="72" height="14" rx="7" fill="#dc2626"/>
+      <path class="band-tail" d="M54 49 L26 36 L34 56 Z" fill="#dc2626"/>
+      <circle cx="77" cy="63" r="6" fill="#fff"/>
+      <circle cx="103" cy="63" r="6" fill="#fff"/>
+      <circle cx="78" cy="63" r="2.8" fill="#111"/>
+      <circle cx="104" cy="63" r="2.8" fill="#111"/>
+
+      <g class="hand-sword">
+        <line x1="68" y1="118" x2="36" y2="106" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+        <rect x="26" y="99" width="12" height="16" rx="3" fill="#111827" transform="rotate(14 32 107)"/>
+        <rect x="24" y="94" width="18" height="5" rx="2" fill="#eab308" transform="rotate(14 33 96)"/>
+        <polygon points="28,101 -18,74 34,111" fill="url(#blade)" stroke="#334155" stroke-width="1.5"/>
+      </g>
+    </g>
+  </svg>
+
+  <div class="box" id="chat-card">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <strong>Ninja AI Chatbot</strong>
+          <small>Castle Assistant</small>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="theme-toggle">Dark Theme</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+    </header>
+
+    <div id="log">
+      <div class="bg-ninja-wrap" aria-hidden="true">
+        <img src="{% static 'chatbot/ninja_bg.png' %}" class="bg-ninja-img" alt="">
+        <span class="visor-glow"></span>
+        <div class="voice-waves">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      {% for m in chat %}
+        <div class="msg {{ m.role }}">{{ m.text }}</div>
+      {% endfor %}
+    </div>
+
+    <div id="preview-bar" class="preview-bar" hidden>
+      <img id="preview-img" alt="Selected photo">
+      <span id="preview-name"></span>
+      <button type="button" id="remove-photo">Remove</button>
+    </div>
+
+    <form id="form">
+      {% csrf_token %}
+      <input id="text" placeholder="Ask Ninja AI anything..." maxlength="2000" autocomplete="off">
+      <label class="attach-btn" for="photo" title="Attach photo or document" aria-label="Attach photo or document">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+        </svg>
+      </label>
+      <input id="photo" type="file" accept="image/*,.pdf,.doc,.docx,.txt" hidden>
+      <button id="send" type="submit">Send</button>
+    </form>
   </div>
-  <form id="form">
-    {% csrf_token %}
-    <input id="text" placeholder="Type a message" maxlength="2000" autocomplete="off">
-    <button id="send">Send</button>
-  </form>
 </div>
 <script src="{% static 'chatbot/chat.js' %}"></script>
 </body>
